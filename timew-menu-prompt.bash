@@ -11,6 +11,7 @@ IFS=$'\n'
 #    --hide-header \
 #    ${TAGS[@]})
 
+# TODO: Change this to use `tags=$(timew get dom.tracked.tags "${TIMEW_COMPLETION_TAGS_RANGE:-":all"}")` like in timew-completion.bash?
 NEWTAG=$(timew tags 3days | \
     tail -n+4 | \
     head -n-1 | \
