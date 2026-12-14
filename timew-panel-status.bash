@@ -1,10 +1,12 @@
 #!/bin/bash
 
 if $(timew >> /dev/null); then
-    # Remove the quotes timew puts around tags, then turn the escaped
-    # quotes inside a tag (\") back into plain quotes
-    TASK=$(timew | head -n 1 | sed -E 's/(^| )"/\1/g; s/([^\\])"( |$)/\1\2/g; s/\\"/"/g')
-    echo "$(timew | head -n 4 | tail -n 1 | awk '{print $2}') ${TASK#Tracking }"
+    TASK=$(timew | head -n 1)
+    TASK=${TASK#Tracking }    # Remove "Tracking " from the start
+    TASK=${TASK#\"}           # Remove the opening quote
+    TASK=${TASK%\"}           # Remove the closing quote
+    TASK=${TASK//\\\"/\"}     # Turn escaped quotes (\") into plain quotes
+    echo "$(timew | head -n 4 | tail -n 1 | awk '{print $2}') $TASK"
 else
     # Make it blink into ALL CAPS to try to remind
     # me to set a task.
