@@ -4,8 +4,8 @@
 Version=1.0
 Type=Application
 Terminal=false
-Icon=/usr/share/icons/HighContrast/scalable/actions/document-open-recent.svg
-Icon[en_US]=/usr/share/icons/HighContrast/scalable/actions/document-open-recent.svg
+Icon=document-open-recent
+Icon[en_US]=document-open-recent
 Name[en_US]=Change task
-Exec=/home/aaronw/programs/timew-scripts/timew-menu-prompt.bash
+Exec=timew-menu-prompt.bash
 Name=Change task
